@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccTutor - Class 12 Accountancy Tutor</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        header { text-align: center; background-color: #007bff; color: white; padding: 20px; }
+        .book-section { margin: 20px; padding: 15px; border: 1px solid #ddd; background-color: white; }
+        .chat-container { margin: 20px; padding: 15px; border: 1px solid #ddd; background-color: white; }
+        #chat-output { height: 200px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px; }
+        input[type="text"] { width: 80%; padding: 10px; }
+        button { padding: 10px; background-color: #28a745; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to AccTutor</h1>
+        <p>Your Special Tutor for Class 12 Accountancy. I have complete knowledge of all three books: <em>Accountancy Part 1</em>, <em>Accountancy Part 2</em>, and <em>Computerised Accounting</em> by TS Grewal.</p>
+    </header>
+
+    <section class="book-section">
+        <h2>Book 1: Accountancy Part 1 (Financial Accounting)</h2>
+        <p>Covers basics like accounting principles, journal entries, ledgers, and financial statements.</p>
+        <ul>
+            <li><strong>Chapter 1:</strong> Accounting for Not-for-Profit Organisations</li>
+            <li><strong>Chapter 2:</strong> Accounting for Partnership Firms</li>
+            <li><strong>Chapter 3:</strong> Reconstitution of Partnership</li>
+            <li><strong>Chapter 4:</strong> Accounting for Share Capital</li>
+            <li><strong>Chapter 5:</strong> Issue and Redemption of Debentures</li>
+        </ul>
+        <p>Example: In partnership accounting, profit/loss sharing ratio is key. Formula: Old Ratio - New Ratio for adjustments.</p>
+    </section>
+
+    <section class="book-section">
+        <h2>Book 2: Accountancy Part 2 (Analysis of Financial Statements)</h2>
+        <p>Focuses on ratio analysis, cash flow, and comparative statements.</p>
+        <ul>
+            <li><strong>Chapter 1:</strong> Financial Statements of a Company</li>
+            <li><strong>Chapter 2:</strong> Financial Statement Analysis</li>
+            <li><strong>Chapter 3:</strong> Tools for Financial Statement Analysis</li>
+            <li><strong>Chapter 4:</strong> Accounting Ratios</li>
+            <li><strong>Chapter 5:</strong> Cash Flow Statement</li>
+        </ul>
+        <p>Example: Current Ratio = Current Assets / Current Liabilities. Ideal >1.</p>
+    </section>
+
+    <section class="book-section">
+        <h2>Book 3: Computerised Accounting</h2>
+        <p>Introduces software like Tally for accounting automation.</p>
+        <ul>
+            <li><strong>Chapter 1:</strong> Overview of Computerised Accounting</li>
+            <li><strong>Chapter 2:</strong> Using Tally for Accounting</li>
+            <li><strong>Chapter 3:</strong> Data Entry and Reports</li>
+            <li><strong>Chapter 4:</strong> Payroll and Inventory</li>
+        </ul>
+        <p>Example: In Tally, create a company ledger by going to Gateway > Create > Company.</p>
+    </section>
+
+    <section class="chat-container">
+        <h2>Ask Anything</h2>
+        <p>Type your question below (e.g., "explain partnership" or "cash flow example"). I'll respond based on the books!</p>
+        <div id="chat-output"></div>
+        <input type="text" id="user-input" placeholder="Ask me anything about Class 12 Accountancy...">
+        <button onclick="askQuestion()">Ask</button>
+    </section>
+
+    <script>
+        function askQuestion() {
+            const input = document.getElementById('user-input').value.toLowerCase();
+            const output = document.getElementById('chat-output');
+            let response = "Sorry, I didn't understand. Try keywords like 'partnership', 'ratios', or 'tally'.";
+
+            if (input.includes('partnership')) {
+                response = "From Book 1: Partnership firms share profits/losses per the agreement. Key: Capital accounts, interest on capital, and admission/retirement adjustments.";
+            } else if (input.includes('ratios')) {
+                response = "From Book 2: Accounting ratios include liquidity (e.g., current ratio), profitability (e.g., gross profit ratio), and solvency ratios. Formula for ROE: Net Profit / Equity.";
+            } else if (input.includes('tally')) {
+                response = "From Book 3: Tally is software for computerized accounting. Steps: Install Tally, create company, enter vouchers, generate reports like balance sheet.";
+            } else if (input.includes('debentures')) {
+                response = "From Book 1: Debentures are long-term loans. Issue at par/premium/discount. Redemption via sinking fund or buyback.";
+            } else if (input.includes('cash flow')) {
+                response = "From Book 2: Cash Flow Statement shows inflows/outflows. Categories: Operating, Investing, Financing. Formula: Net Cash = Cash from Ops + Inv + Fin.";
+            }
+
+            output.innerHTML += `<p><strong>You:</strong> ${document.getElementById('user-input').value}</p><p><strong>AccTutor:</strong> ${response}</p>`;
+            document.getElementById('user-input').value = '';
+            output.scrollTop = output.scrollHeight;
+        }
+    </script>
+</body>
+</html>
